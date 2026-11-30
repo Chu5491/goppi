@@ -35,7 +35,7 @@ bun install
 cd packages/opencode
 OPENCODE_VERSION=1.19.5 bun run script/build.ts --single --skip-install
 ./dist/opencode-darwin-arm64/bin/opencode --version   # Apple silicon Mac
-# goppi-1 (forked from OpenCode v1 1.19.5)
+# 1.19.5+goppi.0.0.1
 ```
 
 - `--single` builds one binary for the machine you build on, at `dist/opencode-<os>-<arch>/bin/opencode` (`script/build.ts`): `opencode-darwin-arm64` on an Apple silicon Mac, `opencode-darwin-x64` on an Intel Mac.

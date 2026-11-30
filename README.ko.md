@@ -35,7 +35,7 @@ bun install
 cd packages/opencode
 OPENCODE_VERSION=1.19.5 bun run script/build.ts --single --skip-install
 ./dist/opencode-darwin-arm64/bin/opencode --version   # Apple silicon Mac
-# goppi-1 (forked from OpenCode v1 1.19.5)
+# 1.19.5+goppi.0.0.1
 ```
 
 - `--single` 은 빌드하는 기계용 실행 파일 하나를 `dist/opencode-<os>-<arch>/bin/opencode` 에 만듭니다(`script/build.ts`). Apple silicon Mac 은 `opencode-darwin-arm64`, Intel Mac 은 `opencode-darwin-x64` 입니다.

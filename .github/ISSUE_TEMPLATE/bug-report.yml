@@ -22,7 +22,7 @@ body:
     id: opencode-version
     attributes:
       label: goppi version
-      description: Output of `opencode --version` (for example "goppi-1 (forked from OpenCode v1 1.19.5)")
+      description: Output of `opencode --version` (for example "1.19.5+goppi.0.0.1")
     validations:
       required: false
 

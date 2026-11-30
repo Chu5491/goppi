@@ -12,7 +12,12 @@ ACP 관련 패치를 얹고 **직접 빌드해서 쓰는** 용도다. 새 머신
 | `871feaada` | `OPENCODE_CLIENT=acp` 일 때도 question 툴 노출. 환경변수 `OPENCODE_ENABLE_QUESTION_TOOL` 불필요 |
 | `e321000d4` | `.husky/pre-push` 가 `packages/opencode` 만 typecheck (전체 typecheck 는 다른 패키지의 환경 의존 오류로 실패) |
 
-기본 브랜치는 `main`(2026-11-30 부터 — 그 전 기본 브랜치 `dev` 는 원격에 그대로 있다). 빌드마다 `goppi-<n>` 태그를 단다. upstream 릴리스는 따라 머지하지 않는다(v1 1.19.5 에서 갈라진 독자 포크 — 5 번).
+기본 브랜치는 `main`(2026-11-30 부터 — 그 전 기본 브랜치 `dev` 는 원격에 그대로 있다). 판마다 `goppi-vX.Y.Z` 태그를 단다(X.Y.Z = `packages/opencode/src/goppi.ts` 의 판 · `goppi-1` 은 번호 매기기 전 판). upstream 릴리스는 따라 머지하지 않는다(v1 1.19.5 에서 갈라진 독자 포크 — 5 번).
+
+판 올리기(GOPPI_VERSION — packages/opencode/src/goppi.ts):
+- patch(0.0.x): 쓰는 사람이 알아챌 동작 · 설정이 그대로인 고침 — 결함 고침 · 문서 · 원본 고침 골라 넣기 · 다시 빌드.
+- minor(0.x.0): 보이는 동작이 바뀜 — 표시 · 원본 흔적 · 업데이트 길 빼기 · 기본값 · 새 기능.
+- 1.0.0: 사용자가 정한다. 판마다 커밋 하나 + 그 커밋에 태그 `goppi-vX.Y.Z` 하나 · 원본 바탕 판이 바뀌면 표시의 앞자리만 바뀐다.
 
 `v2` 브랜치는 upstream `dev`(v2 개발 줄기) 의 미러다 (패치 없음, 빌드 안 함). 갱신: `git fetch origin dev && git push fork origin/dev:v2`
 
@@ -50,7 +55,7 @@ OPENCODE_VERSION=$(python3 -c "import json;print(json.load(open('package.json'))
 
 ```bash
 ln -sf ~/.local/src/opencode/packages/opencode/dist/opencode-darwin-arm64/bin/opencode ~/.local/bin/opencode
-opencode --version   # goppi-1 (forked from OpenCode v1 1.19.5)
+opencode --version   # 1.19.5+goppi.0.0.1
 ```
 
 ## 4. 클라이언트 연결
@@ -101,7 +106,7 @@ git push fork HEAD:main
 
 ## 6. 검증
 
-- `opencode --version` 이 `goppi-<n> (forked from OpenCode v1 1.19.5)` 꼴이다(안쪽 판 1.19.5 는 User-Agent · 서버 판에 그대로).
+- `opencode --version` 이 `1.19.5+goppi.X.Y.Z` 꼴이다(앞은 원본 바탕 판 · `+goppi.` 뒤는 goppi 판 — `packages/opencode/src/goppi.ts` 한 곳 · 안쪽 판 1.19.5 는 User-Agent · 서버 판에 그대로).
 - `OPENCODE_CLIENT=acp opencode serve --port 4096` 을 띄우고
   `curl localhost:4096/experimental/tool/ids` 결과에 `question` 이 있다.
 - 클라이언트를 다시 연결하기 전에 옛 프로세스를 정리한다: `pkill -f "opencode acp"`
