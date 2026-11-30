@@ -21,8 +21,8 @@ body:
   - type: input
     id: opencode-version
     attributes:
-      label: OpenCode version
-      description: What version of OpenCode are you using?
+      label: goppi version
+      description: Output of `opencode --version` (for example "goppi-1 (forked from OpenCode v1 1.19.5)")
     validations:
       required: false
 

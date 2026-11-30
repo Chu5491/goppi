@@ -32,6 +32,10 @@ import { Heap } from "./cli/heap"
 
 const args = hideBin(process.argv)
 
+// goppi: the fork name appears only in the --version display. InstallationVersion itself
+// (User-Agent, server version, plugin checks) stays the upstream base the build was given.
+const GOPPI_VERSION = `goppi-1 (forked from OpenCode v1 ${InstallationVersion})`
+
 function show(out: string) {
   const text = out.trimStart()
   if (!text.startsWith("opencode ")) {
@@ -48,7 +52,7 @@ const cli = yargs(args)
   .wrap(100)
   .help("help", "show help")
   .alias("help", "h")
-  .version("version", "show version number", InstallationVersion)
+  .version("version", "show version number", GOPPI_VERSION)
   .alias("version", "v")
   .option("print-logs", {
     describe: "print logs to stderr",
